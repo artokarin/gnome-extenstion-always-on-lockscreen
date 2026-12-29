@@ -76,7 +76,9 @@ class AlwaysOnDisplay {
         const ss = Main.screenShield;
         const im = this._injectionManager;
 
-        // The shell has already announced the lock screen if it is up
+        // If the lock screen is already up, there is no telling whether it was
+        // announced. Assume it was: gnome-settings-daemon ignores a redundant
+        // unlock, while a missing one leaves it blanking the desktop.
         this._screenBlanked = ss._isActive;
 
         // The shell blanks the display by emitting active-changed, which
